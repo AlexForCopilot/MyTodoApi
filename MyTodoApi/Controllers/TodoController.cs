@@ -8,9 +8,35 @@ namespace MyTodoApi.Controllers
     public class TodoController : Controller
     {
         private static List<TodoItem> _todos = new();
-        public IActionResult Index()
+
+        [HttpGet]
+        public ActionResult<List<TodoItem>> getAllTodos() => _todos.ToList();
+
+        [HttpGet("{id}")]
+        public ActionResult<TodoItem> GetByID(int id) => _todos.Find(item => item.ID == id);
+
+        [HttpPost]
+        public ActionResult<TodoItem> addTodoItem(TodoItem item)
         {
-            return View();
+            _todos.Add(item);
+            return Ok();
+        }
+
+        [HttpPut("{id}")]
+        public ActionResult<TodoItem> updateTodoById(int id)
+        {
+            TodoItem item = _todos.Find(item => item.ID == id);
+            if (item == null) return NotFound();
+            item.ID = id;
+            return Ok();
+        }
+        [HttpDelete("{id}")]
+        public ActionResult DeleteToDo(int id)
+        {
+            TodoItem item = _todos.Find(item => item.ID == id);
+            if (item == null) { return NotFound(); }
+            _todos.Remove(item);
+            return Ok();
         }
     }
 }
