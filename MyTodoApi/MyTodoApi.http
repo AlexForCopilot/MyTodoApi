@@ -1,0 +1,6 @@
+@MyTodoApi_HostAddress = http://localhost:5132
+
+GET {{MyTodoApi_HostAddress}}/
+Accept: application/json
+
+###
